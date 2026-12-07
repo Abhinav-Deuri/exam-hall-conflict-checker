@@ -1,0 +1,59 @@
+{
+  "_note": "Example accounts. Copy to seed_users.json and set your own passwords. Names and contacts are made up.",
+  "users": [
+    {
+      "username": "admin",
+      "password": "change-me-admin",
+      "role": "admin",
+      "name": "Exam Cell Admin",
+      "email": "examcell@example.edu",
+      "office": "Block A, Room 101",
+      "phone": "ext. 1001"
+    },
+    {
+      "username": "teacher1",
+      "password": "change-me-teacher1",
+      "role": "teacher",
+      "name": "Dr. Rao",
+      "email": "rao@example.edu",
+      "office": "Block B, Room 204",
+      "phone": "ext. 2204",
+      "courses": [
+        "AI302",
+        "CS101",
+        "CS204",
+        "CH120"
+      ]
+    },
+    {
+      "username": "teacher2",
+      "password": "change-me-teacher2",
+      "role": "teacher",
+      "name": "Prof. Khan",
+      "email": "khan@example.edu",
+      "office": "Block C, Room 310",
+      "phone": "ext. 3310",
+      "courses": [
+        "DS305",
+        "MA201",
+        "PH110",
+        "EE210",
+        "EC220"
+      ]
+    },
+    {
+      "username": "s060",
+      "password": "change-me-s060",
+      "role": "student",
+      "name": "Student S060",
+      "student_no": 60
+    },
+    {
+      "username": "s046",
+      "password": "change-me-s046",
+      "role": "student",
+      "name": "Student S046",
+      "student_no": 46
+    }
+  ]
+}

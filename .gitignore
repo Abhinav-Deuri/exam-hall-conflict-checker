@@ -1,0 +1,19 @@
+# private: passwords, database, keys
+server/seed_users.json
+server/seed_users.hosted.json
+data/
+.env*
+.vercel
+
+# local only
+__pycache__/
+public/
+deck-assets/
+tools/
+*.pptx
+~$*
+*.md
+!README.md
+
+.vercel
+.env*

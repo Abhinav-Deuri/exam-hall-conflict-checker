@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exam hall &amp; timetable conflict checker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Instrument+Sans:wght@400..600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Exam hall<span class="sub">conflict checker</span></div>
+    <div class="railhead">Pages</div>
+    <nav class="nav" id="nav" aria-label="Views"></nav>
+    <div id="sidepanels"></div>
+    <div class="who"><span class="av">EC</span><div><b>Exam cell</b><span>Timetable coordinator</span></div></div>
+  </aside>
+  <div class="stage">
+    <header class="topbar">
+      <div class="ctx"><span class="k">Exam week</span><b id="range"></b></div>
+      <div class="topright">
+        <div class="alert ok" id="alert" role="status" aria-live="polite"></div>
+        <button class="btn sm" data-act="reset">Reset sample data</button>
+      </div>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+<aside id="inspector" class="inspector" aria-label="Inspector"></aside>
+<script src="src/dsa/structures.js"></script>
+<script src="src/dsa/sample.js"></script>
+<script src="src/ui/svg.js"></script>
+<script src="src/ui/app.js"></script>
+<script src="src/ui/online.js"></script>
+</body>
+</html>

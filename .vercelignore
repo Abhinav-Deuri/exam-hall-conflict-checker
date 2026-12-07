@@ -1,0 +1,11 @@
+server/seed_users.json
+server/seed_users.hosted.json
+server/seed_users.example.json
+data
+.env*
+deck-assets
+tools
+tests
+*.pptx
+__pycache__
+public

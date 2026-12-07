@@ -1,0 +1,16 @@
+{
+  "framework": null,
+  "buildCommand": "mkdir -p public/src && cp index.html public/ && cp -r src/. public/src/",
+  "outputDirectory": "public",
+  "functions": { "api/index.py": { "includeFiles": "{server/server.py,python/*.py}" } },
+  "rewrites": [{ "source": "/api/:path*", "destination": "/api/index?route=:path*" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Content-Security-Policy", "value": "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-ancestors 'none'" },
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
+}
