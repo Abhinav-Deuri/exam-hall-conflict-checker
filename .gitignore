@@ -17,3 +17,5 @@ tools/
 
 .vercel
 .env*
+
+.env*

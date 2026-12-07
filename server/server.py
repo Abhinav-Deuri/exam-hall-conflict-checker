@@ -135,7 +135,7 @@ class Postgres:
         self.connection = psycopg.connect(url, row_factory=row_factory, prepare_threshold=None)
 
     def execute(self, sql, args=()):
-        return self.connection.execute(sql.replace("?", "%s"), args)
+        return self.connection.execute(sql.replace("%", "%%").replace("?", "%s"), args)
 
     def commit(self):
         self.connection.commit()
@@ -215,15 +215,17 @@ class Store:
                 "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (user["username"], user["name"], user["role"], salt, hash_password(user["password"], salt),
                  user.get("email"), user.get("office"), user.get("phone"), user.get("student_no")))
+        for user in seed["users"]:
+            row = db.execute("SELECT id FROM users WHERE username = ?", (user["username"],)).fetchone()
+            for course in user.get("courses", []):
+                db.execute("INSERT INTO meta (key, value) VALUES (?, ?) ON CONFLICT (key) DO NOTHING",
+                           ("course:" + course, row["id"]))
 
     def load_sample_data(self, db):
         exams, enrollment, room_log = load_sample()
-        seed = seed_file()
-        owner = {}
-        for user in seed["users"]:
-            for course in user.get("courses", []):
-                row = db.execute("SELECT id FROM users WHERE username = ?", (user["username"],)).fetchone()
-                owner[course] = row["id"]
+        # who teaches what is kept in the database: the accounts file is not on the host
+        owner = {row["key"][7:]: row["value"]
+                 for row in db.execute("SELECT key, value FROM meta WHERE key LIKE 'course:%'")}
         for table in ("exams", "room_log", "messages"):
             db.execute(f"DELETE FROM {table}")
         for exam in exams:

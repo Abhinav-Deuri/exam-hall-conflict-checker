@@ -145,6 +145,16 @@ class ServerTests(unittest.TestCase):
         exams = again.state({"id": 1, "name": "x", "role": "admin", "student_no": None})["exams"]
         self.assertEqual(next(e for e in exams if e["examId"] == 1015)["hall"], "Hall D")
 
+    def test_reset_works_without_the_accounts_file(self):
+        admin = self.sign_in("admin")
+        original = server.seed_file
+        server.seed_file = lambda: (_ for _ in ()).throw(FileNotFoundError("not on the host"))
+        try:
+            self.assertEqual(admin.post("reset")[0], 200)
+        finally:
+            server.seed_file = original
+        self.assertTrue(self.exam(admin, "AI302")["teacherId"])
+
     def test_sign_out(self):
         admin = self.sign_in("admin")
         kept = admin.cookie
